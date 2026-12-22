@@ -328,6 +328,7 @@ def compute_stats(data: dict[str, Any]) -> dict[str, Any]:
         "total": total,
         "updated_label": updated_label,
         "profile": data.get("profile") or {},
+        "top_languages": data.get("top_languages") or [],
         "repos": data.get("repos") or {},
     }
 
@@ -388,6 +389,77 @@ def font_subset() -> str:
         return base64.b64encode(dst.read_bytes()).decode("ascii")
     except Exception:
         return ""
+
+
+def render_stats(m: dict[str, Any], f: str) -> None:
+    profile = m.get("profile") or {}
+    items = [
+        ("CONTRIBUTIONS", f'{m["total"]:,}'),
+        ("PUBLIC REPOS", f'{int(profile.get("public_repos", 0)):,}'),
+        ("TOTAL STARS", f'{int(profile.get("total_stars", 0)):,}'),
+        ("FOLLOWERS", f'{int(profile.get("followers", 0)):,}'),
+        ("CURRENT STREAK", f'{m["streak"]} {"day" if m["streak"] == 1 else "days"}'),
+        ("LONGEST STREAK", f'{m["longest"]} {"day" if m["longest"] == 1 else "days"}'),
+    ]
+    b = '<g class="card">'
+    b += tx(36, 48, "GITHUB STATS", 16, WHITE, 700)
+    b += tx(454, 48, f'Updated {m["updated_label"]}', 9, MUTED, 400, "end")
+    for i, (label, val) in enumerate(items):
+        col = i % 2
+        row = i // 2
+        x = 36 + col * 218
+        y = 68 + row * 48
+        b += f'<rect x="{x}" y="{y}" width="202" height="38" rx="9" fill="{CARD_BG}" stroke="{CYAN}" stroke-opacity=".2"/>'
+        b += tx(x + 12, y + 24, label, 8, MUTED, 600)
+        b += tx(x + 190, y + 25, val, 13, CYAN, 700, "end")
+    OUT.joinpath("stats.svg").write_text(
+        svg(490, 224, b + "</g>", 0.25, f, f"{NAME} GitHub stats"),
+        encoding="utf-8",
+    )
+
+
+def render_languages(m: dict[str, Any], f: str) -> None:
+    langs = m.get("top_languages") or []
+    palette = [CYAN, "#38BDF8", "#818CF8", "#2DD4BF", "#A78BFA", "#60A5FA"]
+    total_bytes = sum(int(x.get("bytes", 0)) for x in langs) or 1
+
+    b = '<g class="card">'
+    b += tx(36, 48, "TOP LANGUAGES", 16, WHITE, 700)
+    b += tx(454, 48, "By repository bytes", 9, MUTED, 400, "end")
+
+    # Stacked horizontal bar
+    bar_x, bar_y, bar_w, bar_h = 36, 70, 418, 12
+    b += '<clipPath id="langbar"><rect x="36" y="70" width="418" height="12" rx="6"/></clipPath>'
+    b += '<g clip-path="url(#langbar)">'
+    b += f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="#142638"/>'
+    cursor = float(bar_x)
+    for i, item in enumerate(langs[:6]):
+        frac = int(item.get("bytes", 0)) / total_bytes
+        seg_w = max(3.0, bar_w * frac)
+        b += f'<rect x="{cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{palette[i % len(palette)]}"/>'
+        cursor += seg_w
+    b += "</g>"
+
+    # 2-column legend
+    for i, item in enumerate(langs[:6]):
+        col = i % 2
+        row = i // 2
+        x = 36 + col * 218
+        y = 112 + row * 34
+        pct = int(item.get("bytes", 0)) / total_bytes * 100
+        name = truncate(str(item.get("name", "Other")), 16)
+        color = palette[i % len(palette)]
+        b += f'<circle cx="{x + 6}" cy="{y - 4}" r="5" fill="{color}"/>'
+        b += tx(x + 19, y, name, 11, WHITE, 500)
+        b += tx(x + 200, y, f"{pct:.1f}%", 10, MUTED, 500, "end")
+
+    if not langs:
+        b += tx(245, 130, "Waiting for GitHub language data…", 11, MUTED, 400, "middle")
+
+    OUT.joinpath("languages.svg").write_text(
+        svg(490, 224, b + "</g>", 0.35, f, f"{NAME} top languages"),
+        encoding="utf-8",
+    )
 
 
 def render_hero(m: dict[str, Any], f: str) -> None:
@@ -613,6 +685,8 @@ def main() -> None:
 
     render_hero(m, f)
     render_links(f)
+    render_stats(m, f)
+    render_languages(m, f)
     render_activity(m, f)
     for i, r in enumerate(REPOS):
         render_repo(r, m["repos"], i, f)

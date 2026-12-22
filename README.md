@@ -171,8 +171,8 @@ A powerful AI assistant designed with a modular architecture combining:
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=SOUMYADEEPDEY1217&show_icons=true&theme=tokyonight&hide_border=true&cache_seconds=86400" height="180"/>
-  <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api/top-langs/?username=SOUMYADEEPDEY1217&layout=compact&theme=tokyonight&hide_border=true&cache_seconds=86400" height="180"/>
+  <img src="cards/stats.svg" width="49%" alt="GitHub stats: contributions, public repos, stars, followers, and streaks" />
+  <img src="cards/languages.svg" width="49%" alt="Top programming languages by repository bytes" />
 </p>
 
 ---
