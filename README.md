@@ -160,27 +160,19 @@ A powerful AI assistant designed with a modular architecture combining:
 
 ---
 
-# 📊 GitHub Statistics
+# 📊 GitHub Statistics & Activity
+
+<p align="center">
+  <img src="cards/activity.svg" width="100%" alt="GitHub contribution pulse: streaks, active days, busiest day, and monthly contributions" />
+</p>
+
+<p align="center">
+  <img src="cards/contributions.svg" width="100%" alt="GitHub contribution map for the last year" />
+</p>
 
 <p align="center">
   <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=SOUMYADEEPDEY1217&show_icons=true&theme=tokyonight&hide_border=true&cache_seconds=86400" height="180"/>
   <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api/top-langs/?username=SOUMYADEEPDEY1217&layout=compact&theme=tokyonight&hide_border=true&cache_seconds=86400" height="180"/>
-</p>
-
----
-
-# 🔥 GitHub Streak
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=SOUMYADEEPDEY1217&theme=tokyonight&hide_border=true" />
-</p>
-
----
-
-# 📈 Contribution Graph
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=SOUMYADEEPDEY1217&theme=react-dark&hide_border=true" />
 </p>
 
 ---

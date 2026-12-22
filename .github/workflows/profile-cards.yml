@@ -1,0 +1,57 @@
+name: Refresh GitHub profile cards
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_profile_cards.py"
+      - ".github/workflows/profile-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional font subsetting dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "fonttools[woff]" brotli
+
+      - name: Refresh contribution data and render SVG cards
+        env:
+          # Prefers optional GH_PAT secret (if added for private contributions),
+          # otherwise falls back seamlessly to the default GITHUB_TOKEN.
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: python scripts/render_profile_cards.py
+
+      - name: Commit refreshed data and cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json cards/*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh GitHub profile data and SVG cards"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
