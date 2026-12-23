@@ -149,17 +149,6 @@ A powerful AI assistant designed with a modular architecture combining:
 
 ---
 
-# 🚀 Featured Projects
-
-| Project                        | Description                                                                                  | Technologies                            |
-| ------------------------------ | -------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 🤖 **JARVIS**                  | Advanced AI virtual assistant with voice interaction, MCP architecture and system automation | Electron, Python, Node.js, Gemini, Groq |
-| 🧠 **MentorMind AI**           | AI-powered personalized learning and mentoring platform                                      | AI/ML, React, JavaScript                |
-| ⚡ **Clutch AI**                | Intelligent AI-powered application focused on productivity and decision support              | AI, Web Technologies                    |
-| 🏋️ **Sports Club Membership** | Digital sports club membership and management platform                                       | HTML, CSS, JavaScript                   |
-
----
-
 # 🧠 My Development Philosophy
 
 <p align="center">
