@@ -160,31 +160,6 @@ A powerful AI assistant designed with a modular architecture combining:
 
 ---
 
-# 📊 GitHub Statistics & Activity
-
-<p align="center">
-  <img src="cards/activity.svg" width="100%" alt="GitHub contribution pulse: streaks, active days, busiest day, and monthly contributions" />
-</p>
-
-<p align="center">
-  <img src="cards/contributions.svg" width="100%" alt="GitHub contribution map for the last year" />
-</p>
-
-<p align="center">
-  <img src="cards/stats.svg" width="49%" alt="GitHub stats: contributions, public repos, stars, followers, and streaks" />
-  <img src="cards/languages.svg" width="49%" alt="Top programming languages by repository bytes" />
-</p>
-
----
-
-# 🏆 GitHub Trophies
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=SOUMYADEEPDEY1217&theme=tokyonight&no-frame=true&no-bg=true&margin-w=4&row=1" />
-</p>
-
----
-
 # 🧠 My Development Philosophy
 
 <p align="center">
