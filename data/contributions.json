@@ -1,6 +1,6 @@
 {
   "username": "SOUMYADEEPDEY1217",
-  "updated_at": "2026-12-26T05:58:28.105027+00:00",
+  "updated_at": "2026-12-27T05:51:07.349866+00:00",
   "total_contributions": 477,
   "profile": {
     "followers": 3,
@@ -245,48 +245,6 @@
     }
   },
   "days": [
-    {
-      "date": "2025-12-21",
-      "contributionCount": 0,
-      "weekday": 0,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-22",
-      "contributionCount": 0,
-      "weekday": 1,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-23",
-      "contributionCount": 0,
-      "weekday": 2,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-24",
-      "contributionCount": 0,
-      "weekday": 3,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-25",
-      "contributionCount": 0,
-      "weekday": 4,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-26",
-      "contributionCount": 0,
-      "weekday": 5,
-      "contributionLevel": "NONE"
-    },
-    {
-      "date": "2025-12-27",
-      "contributionCount": 0,
-      "weekday": 6,
-      "contributionLevel": "NONE"
-    },
     {
       "date": "2025-12-28",
       "contributionCount": 0,
@@ -2469,6 +2427,12 @@
       "date": "2026-12-26",
       "contributionCount": 0,
       "weekday": 6,
+      "contributionLevel": "NONE"
+    },
+    {
+      "date": "2026-12-27",
+      "contributionCount": 0,
+      "weekday": 0,
       "contributionLevel": "NONE"
     }
   ]
